@@ -1,15 +1,21 @@
 const CACHE_NAME = "deutschapp-page-v1";
-const OFFLINE_URL = "/offline.html";
+const OFFLINE_URL = "pages/offline.html";
 
 // Cache solo los esenciales para GitHub
+// Actualizamos las rutas a la nueva estructura src/js y src/css
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/app.js',
-  '/offline.html'
+  './',
+  './index.html',
+  './src/css/style.css',
+  './src/js/app.js',
+  './src/js/api.js',       
+  './src/js/palabras.js',
+  './src/js/core/config.js',
+  './src/js/core/state.js',
+  './src/js/core/ui.js',
+  './src/js/core/racha.js',
+  './pages/offline.html'
 ];
-
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {

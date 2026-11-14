@@ -4,51 +4,100 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>voKblo</title>
-    <link rel="manifest" href="/voKbloa2/manifest.json" />
-    <link rel="stylesheet" href="/voKbloa2/style.css" />
+    <link rel="manifest" href="assets/icons/manifest.json"/>
+    <link rel="stylesheet" href="src/css/style.css"/>
+    <link rel="icon" type="image/jpeg" href="assets/images/favicon-32x32.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <meta name="theme-color" content="#1976d2" />
 </head>
 <body>
     <div id="app-container" class="pantalla-oculta">
         <header>
-            <button id="btn-logout" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
-                Cerrar Sesión
-            </button>
-            <p id="puntos">Puntos totales: 0</p>
-             <div id="racha-display-container" style="display:flex; align-items:center; font-weight: bold;">
-            Racha:
-            <span id="racha-numero" style="margin-left: 5px;">0</span>
-    
-           <img id="racha-imagen" 
-           src="fire-100.gif" 
-           alt="Racha" 
-           style="width: 20px; height: 20px; margin-left: 5px; visibility: hidden;" 
-           />
-          </div>
-            <button id="btn-reiniciar-puntos">Reiniciar puntos</button>
-            <button id="btn-ver-historial">Ver historial</button>
-            <button id="btn-Guardar-Puntos"> Guardar Puntos</button>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <button id="btn-logout">Cerrar Sesión</button>
+            <div style="text-align: right;">
+                    <p id="puntos" style="font-weight: bold; margin: 0;">Puntos totales: 0</p>
+                    <div id="racha-display-container" style="display:flex; align-items:center; justify-content: flex-end;">
+                        Racha: <span id="racha-numero" style="margin: 0 5px;">0</span>
+                        <img id="racha-imagen" src="assets/images/fire-100.gif" style="width: 20px; visibility: hidden;" />
+                    </div>
+                    <p style="margin: 0; font-size: 0.8rem; color: #ffa000;">🏆 Liga: <span id="liga-nombre">Bronce</span></p>
+                </div>
+            </div>
+             <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button id="btn-ver-historial">Ver historial</button>
+                <button id="btn-ranking" style="background-color: #ffeb3b; border: 1px solid #fbc02d;">Clasificación 🏆</button>
+                <button id="btn-guardar-puntos" style="background-color: #4caf50; color: white; font-weight: bold; padding: 10px;">
+                    Guardar Puntos (Profesor)
+                </button>
+                <button id="btn-reiniciar-puntos" style="font-size: 10px;">Reiniciar sesión</button>
+            </div>
         </header>
 
+        <!-- Pantalla de Lecciones -->
         <section id="pantalla-lecciones" class="pantalla pantalla-oculta">
             <h2>Selecciona una lección</h2>
             <div id="lecciones-container" class="grid"></div>
         </section>
-
-        <section id="pantalla-actividades" class="pantalla pantalla-oculta">
+        <!-- Pantalla de Actividades -->
+         <section id="pantalla-actividades" class="pantalla pantalla-oculta">
             <h2 id="titulo-leccion"></h2>
+             <div id="control-estudio" style="background: #fff3e0; padding: 10px; border-radius: 8px; margin: 10px 0;">
+    <label>🎯 Estudiar esta semana:</label>
+    <select id="selector-bloque-examen" style="width: 100%; padding: 8px;">
+        <option value="1">Bloque 1 (1 - 20)</option>
+        <option value="2">Bloque 2 (21 - 40)</option>
+        <option value="3">Bloque 3 (41 - 60)</option>
+        <option value="4">Bloque 4 (61 - 80)</option>
+        <option value="5">Bloque 5 (81 - 100)</option>
+        <option value="6">Bloque 6 (101 -120)</option>
+        <option value="todos">Repaso General</option>
+    </select>
+</div>
             <h3>Selecciona una actividad</h3>
             <div id="actividades-container" class="grid"></div>
         </section>
 
+         <!-- Pantalla de Juego General (Traducir, Emparejar, etc.) -->
         <section id="pantalla-actividad" class="pantalla pantalla-oculta">
             <h2 id="titulo-actividad"></h2>
             <div id="actividad-juego"></div>
-            <button id="btn-volver-lecciones" class="btn-volver">Volver a Lecciones</button>
-            <button class="btn-volver" id="btn-volver-actividades">Volver a actividades</button>
+            <div style="margin-top: 20px;">
+                <button id="btn-volver-lecciones" class="btn-volver">Volver a Lecciones</button>
+                <button class="btn-volver" id="btn-volver-actividades">Volver a actividades</button>
+            </div>
             <div id="mensaje-feedback" style="font-weight:bold; text-align:center; margin-top:1rem;"></div>
         </section>
 
+        <!-- Pantalla UNIFICADA para el Test de Contexto -->
+        <section id="pantalla-contexto" class="pantalla pantalla-oculta">
+            <h2>Examen de Vocabulario</h2>
+            
+            <!-- Configuración del Bloque -->
+            <div id="config-test" style="background: #f9f9f9; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+                <p>Elige el bloque de 20 palabras que has estudiado:</p>
+                <select id="select-bloque" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                    <option value="1">Palabras 1 - 20</option>
+                    <option value="2">Palabras 21 - 40</option>
+                    <option value="3">Palabras 41 - 60</option>
+                    <option value="4">Palabras 61 - 80</option>
+                    <option value="5">Palbras  81 - 100</option>
+                </select>
+                <button id="btn-iniciar-examen" style="background-color: #4caf50; color: white; width: 100%;">Empezar Examen</button>
+            </div>
+
+            <!-- El Juego de Contexto (Se muestra al dar a Iniciar) -->
+            <div id="juego-contexto" class="pantalla-oculta" style="margin-top: 20px;">
+                <p id="info-progreso" style="font-weight: bold;"></p>
+                <div id="frase-pregunta" style="font-size: 1.3rem; padding: 20px; background: white; border: 1px solid #ccc; margin-bottom: 20px; border-radius: 8px; min-height: 60px;"></div>
+                <div id="opciones-contexto" class="grid"></div>
+                <div id="feedback-contexto" style="margin-top: 15px; font-weight: bold; text-align: center;"></div>
+            </div>
+
+            <button id="btn-volver-de-contexto" class="btn-volver" style="margin-top: 30px;">Volver</button>
+        </section>
+        
+         <!-- Lista de Palabras -->
         <section id="pantalla-lista-palabras" class="pantalla pantalla-oculta">
             <h2 id="titulo-lista-leccion"></h2>
             <div id="lista-palabras-container" style="margin-top: 1rem;"></div>

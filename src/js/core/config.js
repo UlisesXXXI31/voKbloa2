@@ -1,0 +1,1 @@
+const API_BASE_URL = 'https://ls-api-nine.vercel.app';
