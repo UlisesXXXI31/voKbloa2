@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const userRole = localStorage.getItem('role');
 
     if (!token || userRole !== 'student') {
-        window.location.href = 'login.html';
+        window.location.href = '../login.html';
         return; // Detener la ejecución del script
     }
 
