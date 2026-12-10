@@ -102,7 +102,7 @@ registerServiceWorker();
             localStorage.removeItem('token');
             localStorage.removeItem('role');
             localStorage.removeItem('userData');
-            window.location.href = 'login.html'; // Redirigir a la página de login
+            window.location.href = 'pages/login.html'; // Redirigir a la página de login
         });
     }
 
