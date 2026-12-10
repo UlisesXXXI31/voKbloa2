@@ -1,13 +1,16 @@
 
-// app.js
+
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    
+
     // ---- LÓGICA DE AUTENTICACIÓN ----
     const token = localStorage.getItem('token');
     const userRole = localStorage.getItem('role');
 
     if (!token || userRole !== 'student') {
-        window.location.href = '../login.html';
+        window.location.href = 'pages/login.html';
         return; // Detener la ejecución del script
     }
 
@@ -18,7 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
         appContainer.classList.add('pantalla-activa');
     }
     
+    // ---- VARIABLES GLOBALES Y ELEMENTOS DEL DOM ----
+    
    
+   
+
+     
 
     // Elementos del DOM
     const pantallaLecciones = document.getElementById("pantalla-lecciones");
@@ -29,10 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const actividadJuego = document.getElementById("actividad-juego");
     const tituloLeccion = document.getElementById("titulo-leccion");
     const tituloActividad = document.getElementById("titulo-actividad");
-    
+    const puntosTexto = document.getElementById("puntos");
     const btnReiniciarPuntos = document.getElementById("btn-reiniciar-puntos");
     const btnVerHistorial = document.getElementById("btn-ver-historial");
-    const btnGuardarPuntos = document.getElementById("btn-Guardar-Puntos");
+    const btnGuardarPuntos = document.getElementById("btn-guardar-puntos");
     const pantallaListaPalabras = document.getElementById("pantalla-lista-palabras");
     const listaPalabrasContainer = document.getElementById("lista-palabras-container");
     const tituloListaLeccion = document.getElementById("titulo-lista-leccion");
@@ -45,21 +53,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnVolverActividades = document.getElementById("btn-volver-actividades");
     const btnLogout = document.getElementById('btn-logout');
 
-    // <<< INICIO CÓDIGO RACHA - Elemento DOM >>>
+     // <<< INICIO CÓDIGO RACHA - Elemento DOM >>>
     const rachaElemento = document.getElementById('racha-display'); 
     // <<< FIN CÓDIGO RACHA - Elemento DOM >>>
+  
+    actualizarPuntos();
+    actualizarRachaDisplay();
     
 
-    
-
-   // Registro del Service Worker
+     // Registro del Service Worker
 function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
-navigator.serviceWorker.register('/voKbloa2/service-worker.js', {
-    scope: '/voKbloa2/' // <-- ¡AÑADE/CORRIGE ESTA LÍNEA!
+navigator.serviceWorker.register('./service-worker.js', {
+    scope: './' 
 })
-// ... el resto del .then y .catch'
+// ... el resto de tu .then y .catch'
             
             .then(function(registration) {
                 console.log('✅ SW registrado correctamente con scope:', registration.scope);
@@ -92,13 +101,11 @@ navigator.serviceWorker.register('/voKbloa2/service-worker.js', {
 registerServiceWorker();
     
 
-    
-
    
+
     // Lógica de cerrar sesión
     if (btnLogout) {
         btnLogout.addEventListener('click', () => {
-            console.log("Botón 'Cerrar Sesión' pulsado. Llamando a guardar puntuación...");
             localStorage.removeItem('token');
             localStorage.removeItem('role');
             localStorage.removeItem('userData');
@@ -141,6 +148,8 @@ registerServiceWorker();
         listaPalabrasContainer.appendChild(tabla);
     }
 
+    
+
     function mostrarActividades() {
         if (!actividadesContainer) return;
         actividadesContainer.innerHTML = "";
@@ -164,7 +173,16 @@ registerServiceWorker();
         });
     }
 
-    
+   
+  
+        
+
+    if (btnReiniciarPuntos) {
+        btnReiniciarPuntos.addEventListener("click", () => {
+            puntos = 0;
+            actualizarPuntos();
+        });
+    }
 
     // Botones de navegación
     if (btnIrActividades) {
@@ -204,21 +222,22 @@ registerServiceWorker();
         });
     }
 
+    if (btnGuardarPuntos) {
+        btnGuardarPuntos.addEventListener("click", () => {
+            guardarPuntuacionEnHistorial();
+        });
+    }
+
     if (btnSalirHistorial) {
         btnSalirHistorial.addEventListener("click", () => {
             mostrarPantalla("pantalla-lecciones");
             mostrarLecciones();
         });
     }
+   // Dentro de tu DOMContentLoaded en app.js
+// --- DENTRO DEL EVENTO DOMContentLoaded ---
 
-    if (btnGuardarPuntos){
-        btnGuardarPuntos.addEventListener("click", () => {
-            console.log("Botón 'Guardar Puntos' pulsado. Llamando a guardar puntuación...");
-              guardarPuntuacionEnHistorial();
-        });
-    }
-
-    // 1. Botón para ABRIR el ranking
+// 1. Botón para ABRIR el ranking
 // IMPORTANTE: Verifica que en tu HTML el botón tenga id="btn-ranking"
 const btnRanking = document.getElementById('btn-ranking'); 
 if (btnRanking) {
@@ -236,135 +255,11 @@ if (btnVolverRanking) {
          mostrarLecciones();// Cambia 'pantalla-principal' por el ID de tu menú
     });
 }
-     
-
+    
 // ---------------------------------------------
 
- // Funciones de historial y API
-    function guardarPuntuacionEnHistorial() {
-        console.log("Dentro de guardarPuntuacionEnHistorial()...");
-        const userData = JSON.parse(localStorage.getItem('userData'));
-        if (!userData || !userData.id) {
-            console.error("Error: No se pudo guardar el progreso. Usuario no autenticado.");
-            const correo = localStorage.getItem("correoAlumno") || "Sin correo";
-            const historial = JSON.parse(localStorage.getItem("historialPuntos")) || [];
-            const puntosSesion = puntos - puntosUltimaSesion;
-            if (puntosSesion > 0) {
-                historial.push({
-                    fecha: new Date().toLocaleString(),
-                    leccion: leccionActual ? leccionActual.nombre : "Sin lección",
-                    actividad: actividadActual || "Sin actividad",
-                    puntos: puntosSesion,
-                    correo: correo
-                });
-                localStorage.setItem("historialPuntos", JSON.stringify(historial));
-            }
-           puntosUltimaSesion = puntos;
-           localStorage.setItem("puntosUltimaSesionGuardados", puntosUltimaSesion.toString());
-           localStorage.setItem('puntosTotales', puntos.toString()); 
-            return;
-        }
-
-        const puntosSesion = puntos - puntosUltimaSesion;
-        if (puntosSesion <= 0) {
-            puntosUltimaSesion = puntos;
-            localStorage.setItem("puntosUltimaSesionGuardados", puntosUltimaSesion.toString());
-            localStorage.setItem('puntosTotales', puntos.toString());
-            return;
-        }
-        // --- LÓGICA PARA DETERMINAR SI LA ACTIVIDAD FUE COMPLETADA ---
-        let isCompleted = false;
-        // Comprobamos si la actividad tiene preguntas y si el índice actual ha llegado al final
-if (actividadActual && leccionActual && leccionActual.palabras) {
+  
     
-    // La lógica varía según el juego. Aquí un ejemplo para los que usan un índice simple.
-    // Asumimos que los juegos terminan cuando el índice llega al total de palabras.
-    let totalItems = leccionActual.palabras.length;
-    let currentIndex = 0;
-
-    if (actividadActual === 'traducir') {
-        currentIndex = traducirIndice;
-    } else if (actividadActual === 'eleccion-multiple') {
-        currentIndex = eleccionIndice;
-    } else if (actividadActual === 'escuchar') {
-        currentIndex = escucharIndice;
-    }
-    // Para 'emparejar', la lógica es cuando se termina el último bloque.
-    else if (actividadActual === 'emparejar') {
-        if (emparejarBloque * BLOQUE_TAMANIO >= totalItems) {
-            isCompleted = true;
-        }
-    }else if (actividadActual === 'pronunciar'){
-        currentIndex = pronunciarIndice;
-    }
-    
-    // Comprobación para los juegos basados en índice
-    if (currentIndex >= totalItems) {
-        isCompleted = true;
-    }
-}
-
-       const progressData = {
-    user: userData.id,
-    lessonName: leccionActual.nombre, 
-    taskName: actividadActual,
-    score: puntosSesion,
-    completed: isCompleted // <-- ¡Usamos la variable que acabamos de calcular!
-};
-
-console.log("Enviando datos de progreso con 'completed' dinámico:", progressData);
-
-        fetch(`${API_BASE_URL}/api/progress`, {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify(progressData)
-       })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Error al guardar el progreso en el servidor.');
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log("Progreso guardado con éxito en el servidor:", data);
-            })
-            .catch(error => {
-                 console.error('ERROR GRAVE al guardar el progreso en el servidor:', error);
-            });
-        
-
-        const historial = JSON.parse(localStorage.getItem("historialPuntos")) || [];
-        historial.push({
-            fecha: new Date().toLocaleString(),
-            leccion: leccionActual ? leccionActual.nombre : "Sin lección",
-            actividad: actividadActual || "Sin actividad",
-            puntos: puntosSesion,
-            correo: userData.email
-        });
-        localStorage.setItem("historialPuntos", JSON.stringify(historial));
-        puntosUltimaSesion = puntos;
-        localStorage.setItem("puntosUltimaSesionGuardados", puntosUltimaSesion.toString());
-        localStorage.setItem('puntosTotales', puntos.toString());
-    }
-
-
-    function mostrarHistorial() {
-        const historialContainer = document.getElementById("historial-container");
-        if (!historialContainer) return;
-        historialContainer.innerHTML = "";
-        const historial = JSON.parse(localStorage.getItem("historialPuntos")) || [];
-        if (historial.length === 0) {
-            historialContainer.textContent = "No hay historial aún.";
-            return;
-        }
-        const lista = document.createElement("ul");
-        historial.forEach(entry => {
-            const li = document.createElement("li");
-            li.textContent = `${entry.fecha} — ${entry.leccion || "Sin leccion"}— ${entry.actividad || "Sin actividad"} — ${entry.puntos} puntos — ${entry.correo}`;
-            lista.appendChild(li);
-        });
-        historialContainer.appendChild(lista);
-    }
 
     // Iniciar actividad
     function iniciarActividad(idActividad) {
@@ -380,9 +275,13 @@ console.log("Enviando datos de progreso con 'completed' dinámico:", progressDat
                 "contexto": "Actividad: Contexto"
             }[idActividad] || "Actividad";
         }
+        
         if (actividadJuego) actividadJuego.innerHTML = "";
+        
         mostrarPantalla("pantalla-actividad");
-        if (idActividad === "traducir") {
+           if (idActividad === "flashcards"){
+               iniciarFlashcards();
+        } else if (idActividad === "traducir") {
             iniciarTraducir();
         } else if (idActividad === "emparejar") {
             iniciarEmparejar();
@@ -392,15 +291,63 @@ console.log("Enviando datos de progreso con 'completed' dinámico:", progressDat
             iniciarEscuchar();
         } else if (idActividad === "pronunciacion") {
             iniciarPronunciar(leccionActual);
-        } else if (idActividad === "contexto") {
+        }else if (idActividad === "contexto") {
            iniciarContexto();
     }
-    }
+}  
 
-    
-    
     // Iniciar la aplicación mostrando la primera pantalla
     mostrarPantalla("pantalla-lecciones");
     mostrarLecciones();
     actualizarPuntos();
+    
+  
+
+
+// 4. Botón Volver
+const btnVolverContexto = document.getElementById("btn-volver-de-contexto");
+if (btnVolverContexto) {
+    btnVolverContexto.onclick = () => {
+        mostrarPantalla("pantalla-actividades");
+        mostrarActividades(); // Corregido el nombre (con 'r')
+    };
+}
+    //------FLASHCARDS---------
+    // Girar al tocar la tarjeta
+const objTarjeta = document.getElementById("tarjeta-objeto");
+if (objTarjeta) {
+    objTarjeta.onclick = () => objTarjeta.classList.toggle("girada");
+}
+
+// Botón Siguiente
+const btnSig = document.getElementById("btn-flash-next");
+if (btnSig) {
+    btnSig.onclick = () => {
+        if (indiceFlash < listaFlashcards.length - 1) {
+            indiceFlash++;
+            actualizarContenidoTarjeta();
+        } else {
+            alert("¡Has terminado el repaso de este bloque!");
+        }
+    };
+}
+
+// Botón Anterior
+const btnAnt = document.getElementById("btn-flash-prev");
+if (btnAnt) {
+    btnAnt.onclick = () => {
+        if (indiceFlash > 0) {
+            indiceFlash--;
+            actualizarContenidoTarjeta();
+        }
+    };
+}
+
+// Botón Volver
+const btnVol = document.getElementById("btn-flash-volver");
+if (btnVol) {
+    btnVol.onclick = () => {
+        mostrarPantalla("pantalla-actividades");
+    };
+}
 });
