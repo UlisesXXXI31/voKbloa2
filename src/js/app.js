@@ -1,6 +1,5 @@
 
 
-
 document.addEventListener("DOMContentLoaded", () => {
 
     
@@ -66,7 +65,7 @@ function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
 navigator.serviceWorker.register('./service-worker.js', {
-    scope: './' 
+    scope: './' // <-- ¡AÑADE/CORRIGE ESTA LÍNEA!
 })
 // ... el resto de tu .then y .catch'
             
