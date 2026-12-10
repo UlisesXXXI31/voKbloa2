@@ -15,7 +15,8 @@
         <header>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <button id="btn-logout">Cerrar Sesión</button>
-            <div style="text-align: right;">
+                
+                <div style="text-align: right;">
                     <p id="puntos" style="font-weight: bold; margin: 0;">Puntos totales: 0</p>
                     <div id="racha-display-container" style="display:flex; align-items:center; justify-content: flex-end;">
                         Racha: <span id="racha-numero" style="margin: 0 5px;">0</span>
@@ -24,7 +25,8 @@
                     <p style="margin: 0; font-size: 0.8rem; color: #ffa000;">🏆 Liga: <span id="liga-nombre">Bronce</span></p>
                 </div>
             </div>
-             <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+
+            <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                 <button id="btn-ver-historial">Ver historial</button>
                 <button id="btn-ranking" style="background-color: #ffeb3b; border: 1px solid #fbc02d;">Clasificación 🏆</button>
                 <button id="btn-guardar-puntos" style="background-color: #4caf50; color: white; font-weight: bold; padding: 10px;">
@@ -39,8 +41,9 @@
             <h2>Selecciona una lección</h2>
             <div id="lecciones-container" class="grid"></div>
         </section>
+
         <!-- Pantalla de Actividades -->
-         <section id="pantalla-actividades" class="pantalla pantalla-oculta">
+        <section id="pantalla-actividades" class="pantalla pantalla-oculta">
             <h2 id="titulo-leccion"></h2>
              <div id="control-estudio" style="background: #fff3e0; padding: 10px; border-radius: 8px; margin: 10px 0;">
     <label>🎯 Estudiar esta semana:</label>
@@ -58,7 +61,7 @@
             <div id="actividades-container" class="grid"></div>
         </section>
 
-         <!-- Pantalla de Juego General (Traducir, Emparejar, etc.) -->
+        <!-- Pantalla de Juego General (Traducir, Emparejar, etc.) -->
         <section id="pantalla-actividad" class="pantalla pantalla-oculta">
             <h2 id="titulo-actividad"></h2>
             <div id="actividad-juego"></div>
@@ -96,8 +99,8 @@
 
             <button id="btn-volver-de-contexto" class="btn-volver" style="margin-top: 30px;">Volver</button>
         </section>
-        
-         <!-- Lista de Palabras -->
+
+        <!-- Lista de Palabras -->
         <section id="pantalla-lista-palabras" class="pantalla pantalla-oculta">
             <h2 id="titulo-lista-leccion"></h2>
             <div id="lista-palabras-container" style="margin-top: 1rem;"></div>
@@ -107,18 +110,93 @@
             </div>
         </section>
 
+        <!-- Historial -->
         <div id="pantalla-historial" class="pantalla pantalla-oculta">
             <h2>Historial de puntuaciones</h2>
             <div id="historial-container"></div>
             <button id="btn-salir-historial">Volver</button>
         </div>
+
+        <!-- Ranking -->
+        <div id="pantalla-ranking" class="pantalla pantalla-oculta">
+            <h2 id="titulo-liga-ranking">Clasificación - Liga Bronce</h2>
+            <div id="ranking-container" style="margin: 20px 0;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #ddd;">
+                            <th>#</th>
+                            <th>Alumno</th>
+                            <th>Puntos (XP)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-ranking"></tbody>
+                </table>
+            </div>
+            <button id="btn-volver-ranking" class="btn-volver">Volver</button>
+        </div>
+        <!-- Pantalla de Flashcards -->
+<section id="pantalla-flashcards" class="pantalla pantalla-oculta">
+    <h2>Tarjetas de Memoria</h2>
+    <p id="flash-progreso" style="font-weight: bold; color: #666;"></p>
+
+    <!-- Escenario 3D -->
+    <div class="flashcard-escenario">
+        <div id="tarjeta-objeto" class="flashcard-objeto">
+            <!-- Cara Delantera (Alemán) -->
+            <div class="cara cara-delante">
+                <h2 id="flash-texto-aleman" style="font-size: 2.5rem;"></h2>
+                <small style="color: #1976d2;">(Toca para girar)</small>
+            </div>
+            <!-- Cara Trasera (Español) -->
+            <div class="cara cara-detras">
+                <h2 id="flash-texto-espanol" style="font-size: 2rem; color: #1976d2;"></h2>
+                <p id="flash-texto-frase" style="font-style: italic; margin-top: 15px; color: #555;"></p>
+            </div>
+        </div>
     </div>
 
-    <footer style="text-align:center; margin-top: 30px; font-size: 14px;">
-         by DGR
+    <!-- Controles de navegación -->
+    <div class="flashcard-controles">
+        <button id="btn-flash-prev" class="btn-volver">Anterior</button>
+        <button id="btn-flash-next" class="actividad-btn">Siguiente</button>
+    </div>
+     <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+        <button id="btn-flash-volver" class="btn-volver">Ir a Actividades</button>
+     </div>
+                
+</section>
+    </div>
+
+    <footer style="text-align:center; margin-top: 30px; font-size: 12px; color: #888;">
+        voKblo by DGR - 2026
     </footer>
 
+    <!-- Core (Variables y Red) -->
     <script src="src/js/palabras.js"></script>
-    <script src="src/js/app.js"></script>
-</body>
+    <script src="src/js/core/config.js"></script>    <!-- 1º La URL -->
+    <script src="src/js/core/state.js"></script> <!-- 2º Las variables -->
+    <!-- 2. Utilidades y Navegación  -->
+    <script src="src/js/core/ui.js"></script> <!-- Aquí van mostrarPantalla y obtenerPalabrasSeleccionadas -->
+    <script src="src/js/core/racha.js"></script> <!-- Aquí vive la lógica de la racha -->
+    <script src="src/js/api.js"></script> <!-- 2º Las funciones que las usan -->
+    <!-- Games (Lógica de cada juego) -->
+    <script src="src/js/games/traducir.js"></script> 
+    <script src="src/js/games/flashcards.js"></script>
+    <script src="src/js/games/emparejar.js"></script>
+    <script src="src/js/games/eleccion-multiple.js"></script>
+    <script src="src/js/games/escuchar.js"></script>
+    <script src="src/js/games/pronunciar.js"></script>
+    <script src="src/js/games/contexto.js"></script>
+
+
+    <!-- App (Navegación y botones) -->
+    <script src="src/js/app.js"></script> <!-- 3º El inicio de la app -->
+
+    <script>
+    window.onerror = function(msg, url, line) {
+        console.error("🚨 Error de Arquitectura: No se pudo cargar un recurso en: " + url);
+        return false;
+    };
+    </script>
+    </body>
 </html>
