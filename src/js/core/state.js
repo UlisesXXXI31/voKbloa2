@@ -10,5 +10,5 @@
     // <<< FIN CÓDIGO RACHA >>>
 
     // Sonidos
-    const sonidoCorrcto = new Audio("audios/correcto.mp3");
-    const sonidoIncorrecto = new Audio("audios/incorrecto.mp3");
+    const sonidoCorrcto = new Audio("assets/audios/correcto.mp3");
+    const sonidoIncorrecto = new Audio("assets/audios/incorrecto.mp3");
