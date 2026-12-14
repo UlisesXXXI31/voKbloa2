@@ -1,4 +1,4 @@
-  // --- VARIABLES GLOBALES PARA TRADUCIR ---
+ // --- VARIABLES GLOBALES PARA TRADUCIR ---
 // Asegúrate de que estas líneas estén arriba en tu archivo o justo antes de las funciones
 let traducirPalabras = [];
 let traducirIndice = 0;
