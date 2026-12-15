@@ -14,6 +14,8 @@
     }
 
     function mostrarPalabraPronunciacion() {
+        const actividadJuego = document.getElementById("actividad-juego");
+        
         if (indicePalabraActual >= palabrasPronunciacion.length) {
             if (actividadJuego) actividadJuego.innerHTML = '<p>¡Has completado todas las palabras!</p>';
             return;
