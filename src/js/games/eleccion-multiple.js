@@ -3,13 +3,15 @@
     let eleccionIndice = 0;
 
     function iniciarEleccionMultiple() {
-        eleccionPalabras = [...leccionActual.palabras];
+        eleccionPalabras = obtenerPalabrasSeleccionadas();
         eleccionPalabras.sort(() => Math.random() - 0.5);
         eleccionIndice = 0;
         mostrarPreguntaEleccion();
     }
 
     function mostrarPreguntaEleccion() {
+        const actividadJuego = document.getElementById("actividad-juego");
+        
         if (eleccionIndice >= eleccionPalabras.length) {
             if (actividadJuego) actividadJuego.innerHTML = `<p>Has terminado la actividad Elección múltiple.</p>`;
             return;
