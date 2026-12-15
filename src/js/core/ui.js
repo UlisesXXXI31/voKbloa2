@@ -46,12 +46,7 @@ function actualizarPuntos() {
         if (puntosTexto) puntosTexto.textContent = `Puntos totales: ${puntos}`;
     }
 
-    if (btnReiniciarPuntos) {
-        btnReiniciarPuntos.addEventListener("click", () => {
-            puntos = 0;
-            actualizarPuntos();
-        });
-    }
+   
 
      //función mezclar palabras
      function mezclarPalabras(array){
