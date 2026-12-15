@@ -3,6 +3,7 @@
     let escucharIndice = 0;
 
     function iniciarEscuchar() {
+
         escucharPalabras = [...leccionActual.palabras];
         escucharIndice = 0;
         mezclarPalabras(escucharPalabras);
@@ -13,6 +14,8 @@
     }
 
     function mostrarPalabraEscuchar() {
+        const actividadJuego = document.getElementById("actividad-juego");
+        
         if (escucharIndice >= escucharPalabras.length) {
             if (actividadJuego) actividadJuego.innerHTML = `<p>Has terminado la actividad Escuchar.</p>`;
             return;
