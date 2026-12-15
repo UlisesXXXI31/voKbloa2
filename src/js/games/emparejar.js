@@ -7,15 +7,22 @@
     let bloquePalabrasActual = []; 
   
 
-    function iniciarEmparejar() {
-        emparejarPalabras = [...leccionActual.palabras];
+     function iniciarEmparejar() {
+    const actividadJuego = document.getElementById("actividad-juego");
+
+       if (actividadJuego) {
+        actividadJuego.innerHTML = "";
+        emparejarPalabras = obtenerPalabrasSeleccionadas();
         emparejarPares = [];
         emparejarSeleccionados = [];
         emparejarBloque = 0;
         cargarBloqueEmparejar();
     }
+}
 
     function cargarBloqueEmparejar() {
+     const actividadJuego = document.getElementById("actividad-juego");
+     
     emparejarSeleccionados = [];
     if (actividadJuego) actividadJuego.innerHTML = "";
     const inicio = emparejarBloque * BLOQUE_TAMANIO;
