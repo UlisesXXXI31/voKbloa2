@@ -34,7 +34,7 @@ function cargarBloqueEmparejar() {
         <div id="feedback-emparejar" role="status" aria-live="polite"></div>
     `;
 
-    const opcionesAleman = mezclaroPalabras(bloquePalabrasActual);
+    const opcionesAleman = mezclarPalabras(bloquePalabrasActual);
     const opcionesEspanol = mezclarPalabras(bloquePalabrasActual);
     opcionesIngles.forEach(palabra => {
         crearOpcionEmparejar("aleman", palabra, contenedor.querySelector("#palabras-aleman"));
