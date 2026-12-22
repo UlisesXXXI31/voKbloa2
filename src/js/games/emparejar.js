@@ -36,7 +36,7 @@ function cargarBloqueEmparejar() {
 
     const opcionesAleman = mezclarPalabras(bloquePalabrasActual);
     const opcionesEspanol = mezclarPalabras(bloquePalabrasActual);
-    opcionesIngles.forEach(palabra => {
+    opcionesAleman.forEach(palabra => {
         crearOpcionEmparejar("aleman", palabra, contenedor.querySelector("#palabras-aleman"));
     });
     opcionesEspanol.forEach(palabra => {
@@ -48,7 +48,7 @@ function cargarBloqueEmparejar() {
 function crearOpcionEmparejar(tipo, palabra, columna) {
     const botnAlem = document.createElement("button");
     boton.type = "button";
-    boton.textContent = tipo === "aleman" ? palabra.ingles : palabra.espanol;
+    boton.textContent = tipo === "aleman" ? palabra.aleman : palabra.espanol;
     boton.className = "btn-palabra";
     boton.addEventListener("click", () => seleccionarEmparejar(tipo, boton, palabra));
     columna.appendChild(boton);
@@ -103,7 +103,7 @@ function seleccionarEmparejar(tipo, boton, palabra) {
     }
 
     if (feedback) {
-        feedback.textContent = `Not a match. ${ingles.palabra.ingles} means “${ingles.palabra.espanol}”.`;
+        feedback.textContent = `Not a match. ${ingles.palabra.aleman} means “${ingles.palabra.espanol}”.`;
         feedback.style.color = "red";
     }
     if (typeof window.mostrarPopUpGif === "function" && window.minionsTristes?.length) {
