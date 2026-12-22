@@ -1,150 +1,128 @@
-// Código de la actividad "Emparejar"
-    let emparejarPalabras = [];
-    let emparejarPares = [];
-    let emparejarSeleccionados = [];
-    let emparejarBloque = 0;
-    const BLOQUE_TAMANIO = 10;
-    let bloquePalabrasActual = []; 
-  
+let emparejarPalabras = [];
+let emparejarSeleccionados = [];
+let emparejarBloque = 0;
+let emparejarResueltos = 0;
+const BLOQUE_TAMANIO = 10;
+let bloquePalabrasActual = [];
 
-     function iniciarEmparejar() {
-    const actividadJuego = document.getElementById("actividad-juego");
+function iniciarEmparejar() {
+    emparejarPalabras = obtenerPalabrasSeleccionadas();
+    emparejarSeleccionados = [];
+    emparejarBloque = 0;
+    emparejarResueltos = 0;
 
-       if (actividadJuego) {
-        actividadJuego.innerHTML = "";
-        emparejarPalabras = obtenerPalabrasSeleccionadas();
-        emparejarPares = [];
-        emparejarSeleccionados = [];
-        emparejarBloque = 0;
-        cargarBloqueEmparejar();
+    if (emparejarPalabras.length === 0) {
+        mostrarActividadVacia();
+        return;
     }
+    cargarBloqueEmparejar();
 }
 
-    function cargarBloqueEmparejar() {
-     const actividadJuego = document.getElementById("actividad-juego");
-     
-    emparejarSeleccionados = [];
-    if (actividadJuego) actividadJuego.innerHTML = "";
+function cargarBloqueEmparejar() {
+    const contenedor = document.getElementById("actividad-juego");
+    if (!contenedor) return;
+
     const inicio = emparejarBloque * BLOQUE_TAMANIO;
-    const fin = Math.min(inicio + BLOQUE_TAMANIO, emparejarPalabras.length);
-    
-    // Asigna a la variable global/externa
-    bloquePalabrasActual = emparejarPalabras.slice(inicio, fin); 
-    
-    const alemanArr = bloquePalabrasActual.map(p => p.aleman);
-    const espanolArr = bloquePalabrasActual.map(p => p.espanol);
-    const espanolMezclado = espanolArr.sort(() => Math.random() - 0.5);
-    if (actividadJuego) {
-        contenedor.innerHTML = `
+    bloquePalabrasActual = emparejarPalabras.slice(inicio, inicio + BLOQUE_TAMANIO);
+    emparejarSeleccionados = [];
+    contenedor.innerHTML = `
         <p style="text-align:center">Match each English idiom with its Spanish translation.</p>
         <div style="display:flex;gap:20px;justify-content:space-between;align-items:start">
-            <div id="palabras-aleman" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+            <div id="palabras-ingles" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
             <div id="palabras-espanol" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
         </div>
         <div id="feedback-emparejar" role="status" aria-live="polite"></div>
     `;
-    }
-    const contenedorAleman = document.getElementById("palabras-aleman");
-    const contenedorEspanol = document.getElementById("palabras-espanol");
-    // Nota: 'feedback' también debería ser global o pasado como argumento si no lo es ya
-    // const feedback = document.getElementById("mensaje-feedback"); // <-- Si no es global, mover esta línea fuera de la función o a iniciarEmparejar
 
-    alemanArr.forEach(p => { // Itera sobre alemanArr, no bloquePalabrasActual, para crear botones
-        const btnAlem = document.createElement("button");
-        btnAlem.textContent = p; // Usar p directamente, que ya es la palabra
-        btnAlem.className = "btn-palabra";
-        btnAlem.addEventListener("click", () => seleccionarEmparejar("aleman", btnAlem, p)); // Usar p
-        if (contenedorAleman) contenedorAleman.appendChild(btnAlem);
+    const opcionesIngles = mezclarCopia(bloquePalabrasActual);
+    const opcionesEspanol = mezclarCopia(bloquePalabrasActual);
+    opcionesIngles.forEach(palabra => {
+        crearOpcionEmparejar("ingles", palabra, contenedor.querySelector("#palabras-ingles"));
     });
-
-    espanolMezclado.forEach(espanol => {
-        const btnEsp = document.createElement("button");
-        btnEsp.textContent = espanol;
-        btnEsp.className = "btn-palabra";
-        btnEsp.addEventListener("click", () => seleccionarEmparejar("espanol", btnEsp, espanol));
-        if (contenedorEspanol) contenedorEspanol.appendChild(btnEsp);
+    opcionesEspanol.forEach(palabra => {
+        crearOpcionEmparejar("espanol", palabra, contenedor.querySelector("#palabras-espanol"));
     });
-
-    // La función seleccionarEmparejar ya no debe estar anidada aquí.
-    // Debe ser una función separada en el mismo ámbito que cargarBloqueEmparejar.
-    // La voy a mover en el siguiente paso.
+    actualizarProgresoEmparejar();
 }
 
-       // ... después de cargarBloqueEmparejar o al mismo nivel de ámbito global
-function seleccionarEmparejar(tipo, btn, valor) {
-    // Asegúrate de que 'feedback', 'puntos', 'actualizarPuntos', 'sonidoCorrcto', 'sonidoIncorrecto'
-    // sean accesibles globalmente o pasados como argumentos si son locales.
-    // Por la forma en que los usas, asumo que son globales.
-    const feedback = document.getElementById("mensaje-feedback"); // Mejor obtenerlo aquí cada vez si no es global
+function crearOpcionEmparejar(tipo, palabra, columna) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = tipo === "ingles" ? palabra.ingles : palabra.espanol;
+    boton.className = "btn-palabra";
+    boton.addEventListener("click", () => seleccionarEmparejar(tipo, boton, palabra));
+    columna.appendChild(boton);
+}
 
-    if (emparejarSeleccionados.length === 2) return;
-    if (emparejarSeleccionados.find(s => s.tipo === tipo)) return;
-    btn.classList.add("seleccionada");
-    emparejarSeleccionados.push({ tipo, btn, valor });
-    if (emparejarSeleccionados.length === 2) {
-        let palabraAleman, palabraEspanol;
-        if (emparejarSeleccionados[0].tipo === "aleman") {
-            palabraAleman = emparejarSeleccionados[0].valor;
-            palabraEspanol = emparejarSeleccionados[1].valor;
-        } else {
-            palabraAleman = emparejarSeleccionados[1].valor;
-            palabraEspanol = emparejarSeleccionados[0].valor;
-        }
-        
-        // Usa la variable global/externa
-        const correcto = bloquePalabrasActual.some(p => p.aleman === palabraAleman && p.espanol === palabraEspanol);
-        if (correcto) {
-            puntos++;
-            
-            // <<< INTEGRACIÓN RACHA >>>
-            actualizarRacha(); 
-            // <<< FIN INTEGRACIÓN RACHA >>>
-            
-            actualizarPuntos();
-            localStorage.setItem('puntosTotales', puntos.toString());
-            if (feedback) {
-                feedback.textContent = "¡Correcto!";
-                feedback.style.color = "green";
-            }
-            sonidoCorrcto.play();
-            emparejarSeleccionados.forEach(s => {
-                s.btn.style.visibility = "hidden";
-                s.btn.disabled = true;
-            });
-            
-            // --- ¡Añade esta línea para eliminar la pareja de bloquePalabrasActual! ---
-            // Filtra las palabras, eliminando la pareja que acaba de ser acertada
-            bloquePalabrasActual = bloquePalabrasActual.filter(p => !(p.aleman === palabraAleman && p.espanol === palabraEspanol));
-            // -------------------------------------------------------------------
+function seleccionarEmparejar(tipo, boton, palabra) {
+    if (emparejarSeleccionados.length === 2 || boton.disabled ||
+        emparejarSeleccionados.some(seleccion => seleccion.tipo === tipo)) return;
 
-            if (bloquePalabrasActual.length === 0) { // <-- Ahora sí verificará el tamaño del bloque actual
-                emparejarBloque++;
-                if (emparejarBloque * BLOQUE_TAMANIO >= emparejarPalabras.length) {
-                    if (actividadJuego) actividadJuego.innerHTML = `<p>Has terminado la actividad Emparejar.</p>`;
-                } else {
-                    setTimeout(() => {
-                        cargarBloqueEmparejar();
-                        if (feedback) feedback.textContent = "";
-                    }, 1000);
-                }
-            }
-        } else {
-            puntos = Math.max(0, puntos - 1);
-            actualizarPuntos();
-            localStorage.setItem('puntosTotales', puntos.toString());
-            if (feedback) {
-                feedback.textContent = "Incorrecto. Intenta de nuevo.";
-                feedback.style.color = "red";
-            }
-            sonidoIncorrecto.play();
-            setTimeout(() => {
-                emparejarSeleccionados.forEach(s => {
-                    s.btn.classList.remove("seleccionada");
-                });
-                emparejarSeleccionados = [];
-                if (feedback) feedback.textContent = "";
-            }, 1000);
-        }
+    boton.classList.add("seleccionada");
+    emparejarSeleccionados.push({ tipo, boton, palabra });
+    if (emparejarSeleccionados.length < 2) return;
+
+    const [primera, segunda] = emparejarSeleccionados;
+    const sesion = sesionActividad;
+    const ingles = primera.tipo === "ingles" ? primera : segunda;
+    const espanol = primera.tipo === "espanol" ? primera : segunda;
+    const feedback = document.getElementById("feedback-emparejar");
+
+    if (ingles.palabra === espanol.palabra) {
+        ingles.boton.disabled = true;
+        espanol.boton.disabled = true;
+        ingles.boton.classList.remove("seleccionada");
+        espanol.boton.classList.remove("seleccionada");
+        ingles.boton.style.visibility = "hidden";
+        espanol.boton.style.visibility = "hidden";
+        emparejarResueltos++;
         emparejarSeleccionados = [];
+        if (feedback) {
+            feedback.textContent = "Correct match! 🌟";
+            feedback.style.color = "green";
+        }
+        if (typeof window.mostrarPopUpGif === "function" && window.minionsFelices?.length) {
+            window.mostrarPopUpGif(window.minionsFelices[Math.floor(Math.random() * window.minionsFelices.length)], 1200);
+        }
+        reproducirSonidoActividad(sonidoCorrcto);
+        puntos++;
+        localStorage.setItem("puntosTotales", puntos.toString());
+        actualizarPuntos();
+        actualizarRacha();
+        actualizarProgresoEmparejar();
+
+        if (emparejarResueltos === emparejarPalabras.length) {
+            mostrarActividadCompletada(document.getElementById("actividad-juego"), "You matched all the idioms.");
+        } else if (emparejarResueltos % BLOQUE_TAMANIO === 0) {
+            emparejarBloque++;
+            setTimeout(() => {
+                if (sesion === sesionActividad) cargarBloqueEmparejar();
+            }, 700);
+        }
+        return;
+    }
+
+    if (feedback) {
+        feedback.textContent = `Not a match. ${ingles.palabra.ingles} means “${ingles.palabra.espanol}”.`;
+        feedback.style.color = "red";
+    }
+    if (typeof window.mostrarPopUpGif === "function" && window.minionsTristes?.length) {
+        window.mostrarPopUpGif(window.minionsTristes[Math.floor(Math.random() * window.minionsTristes.length)], 1400);
+    }
+    puntos = Math.max(0, puntos - 1);
+    localStorage.setItem("puntosTotales", puntos.toString());
+    actualizarPuntos();
+    reproducirSonidoActividad(sonidoIncorrecto);
+    setTimeout(() => {
+        if (sesion !== sesionActividad) return;
+        emparejarSeleccionados.forEach(seleccion => seleccion.boton.classList.remove("seleccionada"));
+        emparejarSeleccionados = [];
+        if (feedback?.isConnected) feedback.textContent = "";
+    }, 900);
+}
+
+function actualizarProgresoEmparejar() {
+    if (typeof window.actualizarBarraProgreso === "function") {
+        window.actualizarBarraProgreso(emparejarResueltos, emparejarPalabras.length);
     }
 }
