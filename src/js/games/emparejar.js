@@ -34,10 +34,10 @@ function cargarBloqueEmparejar() {
         <div id="feedback-emparejar" role="status" aria-live="polite"></div>
     `;
 
-    const opcionesIngles = mezclarCopia(bloquePalabrasActual);
-    const opcionesEspanol = mezclarCopia(bloquePalabrasActual);
+    const opcionesAleman = mezclaroPalabras(bloquePalabrasActual);
+    const opcionesEspanol = mezclarPalabras(bloquePalabrasActual);
     opcionesIngles.forEach(palabra => {
-        crearOpcionEmparejar("ingles", palabra, contenedor.querySelector("#palabras-ingles"));
+        crearOpcionEmparejar("aleman", palabra, contenedor.querySelector("#palabras-aleman"));
     });
     opcionesEspanol.forEach(palabra => {
         crearOpcionEmparejar("espanol", palabra, contenedor.querySelector("#palabras-espanol"));
@@ -64,7 +64,7 @@ function seleccionarEmparejar(tipo, boton, palabra) {
 
     const [primera, segunda] = emparejarSeleccionados;
     const sesion = sesionActividad;
-    const btnAlem = primera.tipo === "ingles" ? primera : segunda;
+    const btnAlem = primera.tipo === "aleman" ? primera : segunda;
     const btnEsp = primera.tipo === "espanol" ? primera : segunda;
     const feedback = document.getElementById("feedback-emparejar");
 
