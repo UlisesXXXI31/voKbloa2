@@ -35,12 +35,14 @@
     const espanolArr = bloquePalabrasActual.map(p => p.espanol);
     const espanolMezclado = espanolArr.sort(() => Math.random() - 0.5);
     if (actividadJuego) {
-        actividadJuego.innerHTML = `
-            <p>Empareja las palabras en alemán con su traducción en español:</p>
-            <div id="palabras-aleman" class="contenedor-palabras"></div>
-            <div id="palabras-espanol" class="contenedor-palabras"></div>
-            <div id="mensaje-feedback" style="margin-top:1rem;"></div>
-        `;
+        contenedor.innerHTML = `
+        <p style="text-align:center">Match each English idiom with its Spanish translation.</p>
+        <div style="display:flex;gap:20px;justify-content:space-between;align-items:start">
+            <div id="palabras-aleman" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+            <div id="palabras-espanol" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+        <div id="feedback-emparejar" role="status" aria-live="polite"></div>
+    `;
     }
     const contenedorAleman = document.getElementById("palabras-aleman");
     const contenedorEspanol = document.getElementById("palabras-espanol");
