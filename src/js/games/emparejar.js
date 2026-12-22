@@ -28,7 +28,7 @@ function cargarBloqueEmparejar() {
     contenedor.innerHTML = `
         <p style="text-align:center">Match each English idiom with its Spanish translation.</p>
         <div style="display:flex;gap:20px;justify-content:space-between;align-items:start">
-            <div id="palabras-ingles" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+            <div id="palabras-aleman" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
             <div id="palabras-espanol" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
         </div>
         <div id="feedback-emparejar" role="status" aria-live="polite"></div>
@@ -46,9 +46,9 @@ function cargarBloqueEmparejar() {
 }
 
 function crearOpcionEmparejar(tipo, palabra, columna) {
-    const boton = document.createElement("button");
+    const botnAlem = document.createElement("button");
     boton.type = "button";
-    boton.textContent = tipo === "ingles" ? palabra.ingles : palabra.espanol;
+    boton.textContent = tipo === "aleman" ? palabra.ingles : palabra.espanol;
     boton.className = "btn-palabra";
     boton.addEventListener("click", () => seleccionarEmparejar(tipo, boton, palabra));
     columna.appendChild(boton);
@@ -64,17 +64,17 @@ function seleccionarEmparejar(tipo, boton, palabra) {
 
     const [primera, segunda] = emparejarSeleccionados;
     const sesion = sesionActividad;
-    const ingles = primera.tipo === "ingles" ? primera : segunda;
-    const espanol = primera.tipo === "espanol" ? primera : segunda;
+    const btnAlem = primera.tipo === "ingles" ? primera : segunda;
+    const btnEsp = primera.tipo === "espanol" ? primera : segunda;
     const feedback = document.getElementById("feedback-emparejar");
 
-    if (ingles.palabra === espanol.palabra) {
-        ingles.boton.disabled = true;
-        espanol.boton.disabled = true;
-        ingles.boton.classList.remove("seleccionada");
-        espanol.boton.classList.remove("seleccionada");
-        ingles.boton.style.visibility = "hidden";
-        espanol.boton.style.visibility = "hidden";
+    if (btnAlem.palabra === btnEsp.palabra) {
+        btnAlem.boton.disabled = true;
+        btnEsp.boton.disabled = true;
+        btnAlem.boton.classList.remove("seleccionada");
+        btnEsp.boton.classList.remove("seleccionada");
+        btnAlem.boton.style.visibility = "hidden";
+        btnEsp.boton.style.visibility = "hidden";
         emparejarResueltos++;
         emparejarSeleccionados = [];
         if (feedback) {
